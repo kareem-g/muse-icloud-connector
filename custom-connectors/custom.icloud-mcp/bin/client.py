@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Muse client for the ThomasCrouzet icloud-mcp server.
+"""Muse client for the icloud-mcp server vendored in this repo.
 
 The server is a local stdio MCP program, so this client spawns it and speaks
 JSON-RPC over its stdin/stdout. No credential ever appears here: the server

@@ -2,7 +2,7 @@
 
 ## What this is
 
-Install the ThomasCrouzet `icloud-mcp` server so Muse can read and, when the user explicitly allows it, change the user's iCloud Mail, Calendar and Contacts. Mail goes over IMAP and SMTP, Calendar over CalDAV, Contacts over CardDAV. The server is one Go binary with read-only defaults and one explicit permission per effect.
+Install the `icloud-mcp` server vendored in this repo (`server/src/`) so Muse can read and, when the user explicitly allows it, change the user's iCloud Mail, Calendar and Contacts. Mail goes over IMAP and SMTP, Calendar over CalDAV, Contacts over CardDAV. The server is one Go binary with read-only defaults and one explicit permission per effect. The install never downloads anything from another repository.
 
 Use this skill when the user asks Muse to install, set up or connect iCloud, iCloud Mail, or this repo's iCloud connector. Do not use it for Apple Health, Apple Music, or any other Apple service.
 
@@ -15,31 +15,14 @@ Use this skill when the user asks Muse to install, set up or connect iCloud, iCl
 
 ## Install the server
 
-- Check the machine first: `uname -m` for the architecture (`x86_64` maps to `amd64`, `aarch64`/`arm64` maps to `arm64`) and the operating system (`linux` or `darwin`).
-- Find the latest release without the GitHub API, because shared egress IPs hit its rate limit. List tags and take the newest by version sort.
+- The server source is vendored in this repo under `server/src/` with its dependencies, so the install never downloads anything from another repository. Build it with `server/build.sh` — it needs Go 1.26 or later and no network. It writes the binary next to `server/run.sh` as `server/icloud-mcp` and prints its version.
 
 ```sh
-git ls-remote --tags https://github.com/ThomasCrouzet/icloud-mcp.git \
-  | grep -o 'refs/tags/v[0-9.]*$' | sed 's|refs/tags/||' | sort -V | tail -1
+./server/build.sh
+./server/icloud-mcp -version
 ```
 
-- Download the release archive and its checksums file into an install directory such as `/opt/icloud-mcp` (needs root) or `~/.local/share/icloud-mcp`. The asset names follow this pattern, with `<version>` such as `v1.11.0` and `<os>-<arch>` such as `linux-amd64`.
-
-```text
-icloud-mcp-<version>-<os>-<arch>.tar.gz
-icloud-mcp-<version>-checksums.txt
-https://github.com/ThomasCrouzet/icloud-mcp/releases/download/<version>/icloud-mcp-<version>-<os>-<arch>.tar.gz
-```
-
-- Verify the SHA-256 checksum before extracting. Never run an unverified binary.
-
-```sh
-sha256sum -c --ignore-missing icloud-mcp-<version>-checksums.txt
-tar xzf icloud-mcp-<version>-<os>-<arch>.tar.gz
-./icloud-mcp -version
-```
-
-- Copy `server/run.sh` from this repo next to the binary and make it executable. It sets the configuration and execs the binary. Edit only the permission section to match the access level the user chose.
+- Copy the built `server/icloud-mcp` binary and `server/run.sh` into an install directory such as `/opt/icloud-mcp` (needs root) or `~/.local/share/icloud-mcp`, and make `run.sh` executable. The wrapper sets the configuration and execs the binary. Edit only the permission section to match the access level the user chose.
 
 ## Configure access
 
@@ -112,4 +95,4 @@ python3 custom-connectors/custom.icloud-mcp/bin/client.py list-tools
 ## Available connectors
 
 - [iCloud MCP](custom-connectors/custom.icloud-mcp/CONNECTOR.md) for the connector doc and client this skill installs.
-- [Upstream icloud-mcp](https://github.com/ThomasCrouzet/icloud-mcp) for the server's own documentation.
+- The vendored server is `icloud-mcp` by Thomas Crouzet (MIT). Credit and origin are in the README and in `server/src/VENDORED.md`.

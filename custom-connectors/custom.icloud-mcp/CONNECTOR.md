@@ -1,6 +1,6 @@
 # iCloud MCP
 
-- `custom.icloud-mcp` connects Muse to an iCloud account through the ThomasCrouzet icloud-mcp server. It reaches mail over IMAP and SMTP, calendar over CalDAV and contacts over CardDAV.
+- `custom.icloud-mcp` connects Muse to an iCloud account through the icloud-mcp server vendored in this repo (`server/src/`). It reaches mail over IMAP and SMTP, calendar over CalDAV and contacts over CardDAV.
 
 - The server runs with either read-only access or full access, as the user chose at install time. Full access exposes 42 tools on Linux, covering reads, writes, deletes, mail send and reply, drafts, attachments and mailbox management. Reminders, iCloud Drive and Photos are disabled because they need a Mac.
 
@@ -25,7 +25,7 @@ chmod 600 <credential-dir>/email <credential-dir>/mail-address <credential-dir>/
 
 ## Server
 
-- The binary is the ThomasCrouzet icloud-mcp release archive for the host's OS and architecture, with its SHA-256 checksum verified against the release checksums file before extraction. See `SKILL.md` for the exact install steps.
+- The binary is built from the vendored source in `server/src/` with `server/build.sh` (Go 1.26+, no network needed — dependencies are vendored). See `SKILL.md` for the exact install steps.
 
 - The wrapper `server/run.sh` sets the configuration and execs the binary. It sets the access level the user chose, the enabled domains, the Drafts mailbox and the user's timezone. With full access it also sets the mail write and send gates on and allows any SMTP recipient, and it sets no confirmation gate, so every granted tool runs without an extra prompt. Confirm each send, delete or move with the user in chat before calling it.
 
@@ -53,11 +53,11 @@ python3 custom.icloud-mcp/bin/client.py call-tool --name search_messages --argum
 
 ## Verified
 
-- The install this repo was built from was verified live: release checksum verified, binary v1.11.0, `icloud_capabilities` reporting `readOnly` false, 42 tools, and every capability group true. A doctor check with dummy credentials reports authentication failures, which is the expected result for a fake account. A harmless read of `list_calendars` and `list_mailboxes` against the real account is the proof the connection works.
+- The install this repo was built from was verified live: vendored source v1.11.0 built offline, `icloud_capabilities` reporting `readOnly` false, 42 tools, and every capability group true. A doctor check with dummy credentials reports authentication failures, which is the expected result for a fake account. A harmless read of `list_calendars` and `list_mailboxes` against the real account is the proof the connection works.
 
 - After an uncertain write, inspect the current state before retrying. The first request may have completed.
 
 ## Related skills
 
 - [iCloud connector install skill](../../SKILL.md) for the install playbook this connector comes from.
-- [Upstream icloud-mcp](https://github.com/ThomasCrouzet/icloud-mcp) for the server's own documentation.
+- The server source is vendored from `icloud-mcp` by Thomas Crouzet (MIT). Credit and origin are in the README and in `server/src/VENDORED.md`.

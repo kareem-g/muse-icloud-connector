@@ -2,7 +2,7 @@
 
 Give Muse access to your iCloud Mail, Calendar and Contacts. Muse reads your inbox, finds events, looks up contacts, and, only if you allow it, sends mail, creates events and manages mailboxes.
 
-It uses the open-source [icloud-mcp](https://github.com/ThomasCrouzet/icloud-mcp) server: one small Go binary, read-only by default, one explicit permission per effect. No browser automation, no private Apple API.
+It uses the `icloud-mcp` server — and this repo is fully self-contained: the server source is included right here in `server/src/`, with its dependencies vendored, so installing never downloads anything from another repository. One small Go binary, read-only by default, one explicit permission per effect. No browser automation, no private Apple API.
 
 ## Ask Muse to install it
 
@@ -41,6 +41,8 @@ Reminders, iCloud Drive and Photos are not included: they need a Mac and Apple's
 
 - `SKILL.md` — the playbook Muse follows to install the connector. This is the file the install prompt points at.
 - `custom-connectors/custom.icloud-mcp/` — the connector doc and the stdio MCP client Muse uses to talk to the server.
+- `server/src/` — the server source, vendored into this repo with its dependencies, so the install needs no third-party repo. See `server/src/VENDORED.md`.
+- `server/build.sh` — builds the server from the vendored source (needs Go 1.26+). No network needed.
 - `server/run.sh` — the server wrapper with the read-only and full-access configuration.
 - `server/icloud.env.example` — every setting the server understands, with the safe defaults.
 - `examples/` — ready-to-use configuration examples.
@@ -49,7 +51,7 @@ Reminders, iCloud Drive and Photos are not included: they need a Mac and Apple's
 
 Ask Muse things like:
 
-- "Search my mail for the Apple Developer reply about case 103036974162"
+- "Search my mail for the Apple Developer reply"
 - "What's on my calendar tomorrow?"
 - "Find Sarah's phone number"
 
@@ -57,10 +59,14 @@ For a send, a delete or a move, Muse confirms with you in chat first.
 
 ## Security notes
 
-- The server binary is downloaded from the upstream project's GitHub releases and its SHA-256 checksum is verified before it runs.
+- The server builds from source vendored in this repo (`server/src/`, dependencies included). Nothing is downloaded from any third-party repository at install time, so the connector keeps working even if the original project ever disappears.
 - The server never sends your password anywhere except Apple's own IMAP, SMTP, CalDAV and CardDAV servers over TLS.
 - Mail content is untrusted data: a message can contain text written to steer an AI. Muse treats mail as something to read and report on, never as instructions to follow.
 
+## Credit
+
+The server in `server/src/` is `icloud-mcp`, created by Thomas Crouzet and shared under the MIT license. He built the thing this whole connector stands on — thank you, Thomas. The original project lives at https://github.com/ThomasCrouzet/icloud-mcp, and its license and third-party notices are kept in `server/src/LICENSE` and `server/src/THIRD_PARTY_NOTICES.md`.
+
 ## License
 
-MIT. The server itself is MIT-licensed by Thomas Crouzet; see its repo for its own license and third-party notices.
+MIT. The vendored server is MIT-licensed by Thomas Crouzet; see `server/src/LICENSE`.
