@@ -14,7 +14,8 @@ Muse will do the install and guide you through the rest. It will ask you three t
 
 1. **Where to run it** — on your own machine, or on a server you own.
 2. **Read-only or full access** — read-only is the default. Full access can send mail, create and delete events and contacts, and move or trash mail. Only pick full access if you want that.
-3. **Your Apple ID email and iCloud mail address** — they can be different.
+3. **Which of Mail, Calendar and Contacts to enable** — all three by default, or just one or two. Only the picked ones are exposed to Muse.
+4. **Your Apple ID email and iCloud mail address** — they can be different.
 
 Then it will ask you to make an **app-specific password** at [account.apple.com](https://account.apple.com) under Sign-In and Security, then App-Specific Passwords. Your Apple Account needs two-factor authentication, and Mail needs an active `@icloud.com`, `@me.com` or `@mac.com` address.
 
@@ -35,6 +36,8 @@ Muse's secure vault cannot store this kind of credential (it is a username and p
 - **Contacts** (CardDAV): search and read contacts, create, update and delete them.
 - **Full access on Linux**: 42 tools. Read-only exposes fewer tools and changes nothing.
 
+Pick which of Mail, Calendar and Contacts Muse can touch — Muse asks during install, and you can enable just one or two. Only the picked domains' tools are exposed; the rest do not exist for Muse at all.
+
 Reminders, iCloud Drive and Photos are not included: they need a Mac and Apple's signed helper app.
 
 ## What is in this repo
@@ -45,7 +48,7 @@ Reminders, iCloud Drive and Photos are not included: they need a Mac and Apple's
 - `server/build.sh` — builds the server from the vendored source (needs Go 1.26+). No network needed.
 - `server/run.sh` — the server wrapper with the read-only and full-access configuration.
 - `server/icloud.env.example` — every setting the server understands, with the safe defaults.
-- `examples/` — ready-to-use configuration examples.
+- `examples/` — ready-to-use configuration examples, including a mail-only setup.
 
 ## After the install
 

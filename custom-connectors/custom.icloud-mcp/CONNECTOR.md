@@ -1,6 +1,6 @@
 # iCloud MCP
 
-- `custom.icloud-mcp` connects Muse to an iCloud account through the icloud-mcp server vendored in this repo (`server/src/`). It reaches mail over IMAP and SMTP, calendar over CalDAV and contacts over CardDAV.
+- `custom.icloud-mcp` connects Muse to an iCloud account through the icloud-mcp server vendored in this repo (`server/src/`). It reaches mail over IMAP and SMTP, calendar over CalDAV and contacts over CardDAV — only for the domains the user picked at install time (Mail, Calendar, Contacts, any subset). Full access with all three exposes 42 tools on Linux; fewer domains expose fewer tools.
 
 - The server runs with either read-only access or full access, as the user chose at install time. Full access exposes 42 tools on Linux, covering reads, writes, deletes, mail send and reply, drafts, attachments and mailbox management. Reminders, iCloud Drive and Photos are disabled because they need a Mac.
 

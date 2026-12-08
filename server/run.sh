@@ -13,13 +13,21 @@ export ICLOUD_PASSWORD="file://${CRED_DIR}/password"
 export ICLOUD_MAIL_ADDRESS="file://${CRED_DIR}/mail-address"
 
 # --- Access level: read-only (default) ---
+# Domains picked at install: all three by default. To drop a domain,
+# remove its tokens from ICLOUD_MCP_PERMISSIONS below. Calendar has no
+# on/off switch of its own: it is included exactly when its tokens are
+# listed. Contacts and Mail also have enable flags further below.
 export ICLOUD_MCP_READ_ONLY="true"
-export ICLOUD_MCP_PERMISSIONS=""
+export ICLOUD_MCP_PERMISSIONS="calendar.read,contacts.read,mail.read"
 export ICLOUD_MCP_CONFIRM_EFFECTS="off"
 
 # --- Access level: full access (Linux) ---
 # Uncomment this block AND comment out the read-only block above to grant
 # full access. Only do this when the user explicitly asks for it.
+# The permission list below is all three domains; drop a domain's tokens
+# to drop it, and set ICLOUD_MCP_ENABLE_CONTACTS / ICLOUD_MCP_ENABLE_MAIL
+# below to match. The mail gates, SMTP recipients and Drafts mailbox only
+# apply when Mail is picked.
 # export ICLOUD_MCP_READ_ONLY="false"
 # export ICLOUD_MCP_PERMISSIONS="calendar.read,calendar.write,calendar.delete,calendar.schedule,calendar.collections,calendar.collections.delete,contacts.read,contacts.write,contacts.delete,mail.read,mail.mutate,mail.trash,mail.send,mail.archive,mail.attachments.read,mail.attachments.send,mail.drafts,mail.mailboxes.write,mail.mailboxes.delete"
 # export ICLOUD_MCP_ENABLE_MAIL_WRITE="true"

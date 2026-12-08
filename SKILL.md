@@ -13,6 +13,20 @@ Use this skill when the user asks Muse to install, set up or connect iCloud, iCl
 - Decide the host with the user. The server runs on Linux and macOS. Mail, Calendar and Contacts work on both. Reminders, iCloud Drive and Photos need macOS 14 or later and the signed helper app, and this skill does not set those up.
 - Decide the access level with the user. Default to read-only. Use full access only when the user explicitly says so, and say plainly what full access allows: creating, editing and deleting events, contacts and mailboxes, moving and trashing mail, and sending mail to any recipient.
 
+## Choose the domains
+
+- Ask the user which of Mail, Calendar and Contacts Muse may touch. Default is all three. They can pick just one or two — the server only exposes the tools for the domains they pick, nothing else.
+- Calendar has no on/off switch of its own: it is included exactly when its tokens appear in `ICLOUD_MCP_PERMISSIONS`. Contacts and Mail each have an enable flag as well as tokens. To drop a domain, remove its tokens from the permission list and turn off its flag (Contacts) or its gates (Mail).
+- The tokens per domain, full access:
+
+```text
+calendar: calendar.read,calendar.write,calendar.delete,calendar.schedule,calendar.collections,calendar.collections.delete
+contacts: contacts.read,contacts.write,contacts.delete
+mail:     mail.read,mail.mutate,mail.trash,mail.send,mail.archive,mail.attachments.read,mail.attachments.send,mail.drafts,mail.mailboxes.write,mail.mailboxes.delete
+```
+
+- Read-only uses only the `.read` token of each chosen domain, for example `mail.read` for mail only, or `calendar.read,contacts.read,mail.read` for all three.
+
 ## Install the server
 
 - The server source is vendored in this repo under `server/src/` with its dependencies, so the install never downloads anything from another repository. Build it with `server/build.sh` — it needs Go 1.26 or later and no network. It writes the binary next to `server/run.sh` as `server/icloud-mcp` and prints its version.
@@ -26,9 +40,10 @@ Use this skill when the user asks Muse to install, set up or connect iCloud, iCl
 
 ## Configure access
 
-- Read-only. Set `ICLOUD_MCP_READ_ONLY=true`, leave `ICLOUD_MCP_PERMISSIONS` empty, and enable the domains. Reads only, no writes, no sends.
+- Read-only. Set `ICLOUD_MCP_READ_ONLY=true` and set `ICLOUD_MCP_PERMISSIONS` to the `.read` token of each domain the user picked — for example `mail.read` for mail only, or `calendar.read,contacts.read,mail.read` for all three. Reads only, no writes, no sends. Set `ICLOUD_MCP_ENABLE_CONTACTS` and `ICLOUD_MCP_ENABLE_MAIL` to match the pick (true only for a picked domain).
 
 ```sh
+ICLOUD_MCP_PERMISSIONS="calendar.read,contacts.read,mail.read"
 ICLOUD_MCP_ENABLE_CONTACTS=true
 ICLOUD_MCP_ENABLE_MAIL=true
 ICLOUD_MCP_DEFAULT_TZ=<the user's IANA timezone>
@@ -36,7 +51,7 @@ ICLOUD_MCP_DEFAULT_TZ=<the user's IANA timezone>
 
 - Do not set `ICLOUD_MCP_DRAFTS_MAILBOX` in read-only mode: the server errors unless the `mail.drafts` permission is granted.
 
-- Full access on Linux. Set `ICLOUD_MCP_READ_ONLY=false` and this exact permission list, which is every calendar, contacts and mail permission the Linux build supports. Leave Reminders, Drive and Photos out: they need a Mac and the server fails its doctor check on Linux when they are enabled.
+- Full access on Linux. Set `ICLOUD_MCP_READ_ONLY=false` and set `ICLOUD_MCP_PERMISSIONS` to the full token lists of the domains the user picked, joined with commas. The list below is all three domains; drop a domain's tokens to drop it. Leave Reminders, Drive and Photos out: they need a Mac and the server fails its doctor check on Linux when they are enabled. Set `ICLOUD_MCP_ENABLE_CONTACTS` and `ICLOUD_MCP_ENABLE_MAIL` to match the pick, and set the mail write/send gates, the SMTP recipients and the Drafts mailbox only when Mail is picked.
 
 ```sh
 ICLOUD_MCP_PERMISSIONS="calendar.read,calendar.write,calendar.delete,calendar.schedule,calendar.collections,calendar.collections.delete,contacts.read,contacts.write,contacts.delete,mail.read,mail.mutate,mail.trash,mail.send,mail.archive,mail.attachments.read,mail.attachments.send,mail.drafts,mail.mailboxes.write,mail.mailboxes.delete"
@@ -77,7 +92,7 @@ chmod 600 /root/.icloud-mcp/email /root/.icloud-mcp/mail-address /root/.icloud-m
 ```
 
 - Copy `custom-connectors/custom.icloud-mcp/` from this repo into the user's custom connectors directory. Set the client mode in `bin/client.py`: `ICLOUD_MCP_MODE=local` with `ICLOUD_MCP_BINARY` pointing at the binary, or `ICLOUD_MCP_MODE=ssh` with `ICLOUD_MCP_SSH_TARGET` and `ICLOUD_MCP_REMOTE_COMMAND` for a server.
-- List the tools through the client and check the count and the read-only flag. A full-access Linux install exposes 42 tools with `readOnly` false. A read-only install exposes fewer tools and `readOnly` true.
+- List the tools through the client and check the count, the read-only flag and the domains. A full-access Linux install with all three domains exposes 42 tools with `readOnly` false. A read-only install exposes fewer tools and `readOnly` true. When the user picked fewer domains, confirm only the picked domains' tools are listed — for example a mail-only install lists mail tools and no calendar or contacts tools.
 
 ```sh
 python3 custom-connectors/custom.icloud-mcp/bin/client.py list-tools
