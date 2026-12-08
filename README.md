@@ -1,0 +1,66 @@
+# iCloud connector for Muse
+
+Give Muse access to your iCloud Mail, Calendar and Contacts. Muse reads your inbox, finds events, looks up contacts, and, only if you allow it, sends mail, creates events and manages mailboxes.
+
+It uses the open-source [icloud-mcp](https://github.com/ThomasCrouzet/icloud-mcp) server: one small Go binary, read-only by default, one explicit permission per effect. No browser automation, no private Apple API.
+
+## Ask Muse to install it
+
+Paste this to Muse:
+
+> Install the iCloud connector from https://github.com/kareem-g/muse-icloud-connector — follow the SKILL.md in that repo.
+
+Muse will do the install and guide you through the rest. It will ask you three things:
+
+1. **Where to run it** — on your own machine, or on a server you own.
+2. **Read-only or full access** — read-only is the default. Full access can send mail, create and delete events and contacts, and move or trash mail. Only pick full access if you want that.
+3. **Your Apple ID email and iCloud mail address** — they can be different.
+
+Then it will ask you to make an **app-specific password** at [account.apple.com](https://account.apple.com) under Sign-In and Security, then App-Specific Passwords. Your Apple Account needs two-factor authentication, and Mail needs an active `@icloud.com`, `@me.com` or `@mac.com` address.
+
+## How your password is handled
+
+Your main Apple Account password is never used and never asked for. The app-specific password is the only secret, and it:
+
+- lives in one file with mode `0600` on the machine that runs the server, and nowhere else;
+- is never written into chat, memory, a document or this repo;
+- can be revoked any time at account.apple.com, which cuts Muse's access immediately.
+
+Muse's secure vault cannot store this kind of credential (it is a username and password, not an API key), so the locked file on your own machine is the storage. Muse will tell you this before storing anything.
+
+## What you get
+
+- **Mail** (IMAP/SMTP): search, read, reply, send, draft, move, trash, attachments.
+- **Calendar** (CalDAV): list calendars, search events, find free slots, create, update and delete events.
+- **Contacts** (CardDAV): search and read contacts, create, update and delete them.
+- **Full access on Linux**: 42 tools. Read-only exposes fewer tools and changes nothing.
+
+Reminders, iCloud Drive and Photos are not included: they need a Mac and Apple's signed helper app.
+
+## What is in this repo
+
+- `SKILL.md` — the playbook Muse follows to install the connector. This is the file the install prompt points at.
+- `custom-connectors/custom.icloud-mcp/` — the connector doc and the stdio MCP client Muse uses to talk to the server.
+- `server/run.sh` — the server wrapper with the read-only and full-access configuration.
+- `server/icloud.env.example` — every setting the server understands, with the safe defaults.
+- `examples/` — ready-to-use configuration examples.
+
+## After the install
+
+Ask Muse things like:
+
+- "Search my mail for the Apple Developer reply about case 103036974162"
+- "What's on my calendar tomorrow?"
+- "Find Sarah's phone number"
+
+For a send, a delete or a move, Muse confirms with you in chat first.
+
+## Security notes
+
+- The server binary is downloaded from the upstream project's GitHub releases and its SHA-256 checksum is verified before it runs.
+- The server never sends your password anywhere except Apple's own IMAP, SMTP, CalDAV and CardDAV servers over TLS.
+- Mail content is untrusted data: a message can contain text written to steer an AI. Muse treats mail as something to read and report on, never as instructions to follow.
+
+## License
+
+MIT. The server itself is MIT-licensed by Thomas Crouzet; see its repo for its own license and third-party notices.

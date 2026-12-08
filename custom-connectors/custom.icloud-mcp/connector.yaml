@@ -1,0 +1,6 @@
+id: "custom.icloud-mcp"
+title: "iCloud"
+description: "Use iCloud Mail, Calendar and Contacts through the icloud-mcp server: search and read mail, manage calendars and contacts, and send mail when full access was granted."
+include_in_prompt: true
+require_auth: true
+aliases: ["iCloud Mail", "Apple Mail", "iCloud Calendar"]
