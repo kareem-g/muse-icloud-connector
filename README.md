@@ -19,6 +19,8 @@ Muse will do the install and guide you through the rest. It will ask you three t
 
 Then it will ask you to make an **app-specific password** at [account.apple.com](https://account.apple.com) under Sign-In and Security, then App-Specific Passwords. Your Apple Account needs two-factor authentication, and Mail needs an active `@icloud.com`, `@me.com` or `@mac.com` address.
 
+**Before you start: allow outbound SSH in Muse.** The connector reaches your server over SSH, and Muse asks you to approve each connection. In Muse settings, go to **Permissions → Direct network protocols** and set **ssh to Ask** (not Deny). If it is Deny, Muse cannot reach your server at all and the install cannot proceed.
+
 ## How your password is handled
 
 Your main Apple Account password is never used and never asked for. The app-specific password is the only secret, and it:

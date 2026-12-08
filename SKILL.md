@@ -11,6 +11,7 @@ Use this skill when the user asks Muse to install, set up or connect iCloud, iCl
 - The user needs an Apple Account with two-factor authentication and an active `@icloud.com`, `@me.com` or `@mac.com` address for Mail.
 - The user needs an app-specific password, made at account.apple.com under Sign-In and Security, then App-Specific Passwords. Never use the main Apple Account password. Never ask for the main password.
 - Decide the host with the user. The server runs on Linux and macOS. Mail, Calendar and Contacts work on both. Reminders, iCloud Drive and Photos need macOS 14 or later and the signed helper app, and this skill does not set those up.
+- **Outbound SSH must be allowed.** This connector reaches your server over SSH, and Muse asks you to approve each connection. In Muse settings, go to **Permissions → Direct network protocols** and set **ssh to Ask** (not Deny). If it is Deny, Muse cannot reach your server at all and the install stops before it starts.
 - Decide the access level with the user. Default to read-only. Use full access only when the user explicitly says so, and say plainly what full access allows: creating, editing and deleting events, contacts and mailboxes, moving and trashing mail, and sending mail to any recipient.
 
 ## Choose the domains
