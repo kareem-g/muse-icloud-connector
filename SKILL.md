@@ -31,9 +31,10 @@ Use this skill when the user asks Muse to install, set up or connect iCloud, iCl
 ```sh
 ICLOUD_MCP_ENABLE_CONTACTS=true
 ICLOUD_MCP_ENABLE_MAIL=true
-ICLOUD_MCP_DRAFTS_MAILBOX=Drafts
 ICLOUD_MCP_DEFAULT_TZ=<the user's IANA timezone>
 ```
+
+- Do not set `ICLOUD_MCP_DRAFTS_MAILBOX` in read-only mode: the server errors unless the `mail.drafts` permission is granted.
 
 - Full access on Linux. Set `ICLOUD_MCP_READ_ONLY=false` and this exact permission list, which is every calendar, contacts and mail permission the Linux build supports. Leave Reminders, Drive and Photos out: they need a Mac and the server fails its doctor check on Linux when they are enabled.
 
