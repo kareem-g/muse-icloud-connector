@@ -70,6 +70,7 @@ ICLOUD_MCP_CONFIRM_EFFECTS=off
 ## Store the credential
 
 - Muse's secure vault cannot hold this credential: it is a username and password, not an API key, and the API-access flow declines password schemes. The user must agree to the file below before you store anything.
+- Tell the user the risk plainly before storing anything: Muse reads this password directly to sign in to iCloud — this is not the secure-enclave flow Muse uses for web logins. Anyone who can read the file, or get into Muse's process on that machine, can use the credential. The `0600` file only protects against other users on the machine. If the user wants more isolation, suggest a separate Apple ID just for this connector, and remind them the password can be revoked any time at account.apple.com.
 - Store the Apple ID email, the iCloud mail address and the app-specific password as three separate files under a directory only the server's user can read, for example `/root/.icloud-mcp/` on a server or `~/.config/icloud-mcp/` on a personal machine. Each file is mode `0600`, at most 4 KiB, holding only the value with no trailing newline.
 - The wrapper reads them through `file://` URLs only. Never put the password in an environment variable, a command argument, a shell history entry, a log, a connector doc, a skill or memory. The password value is never recorded anywhere else.
 - Write the password through stdin, never in a command string. Verify only the byte counts and the file modes afterwards.

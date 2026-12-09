@@ -31,6 +31,8 @@ Your main Apple Account password is never used and never asked for. The app-spec
 
 Muse's secure vault cannot store this kind of credential (it is a username and password, not an API key), so the locked file on your own machine is the storage. Muse will tell you this before storing anything.
 
+**The honest risk: Muse holds this password directly.** This is not the secure-enclave flow Muse uses for web logins, where credentials stay out of Muse's reach. Here, Muse's process reads the app-specific password to sign in to iCloud, so anyone who can read that file — or get into Muse's process on that machine — can use the credential as you. The `0600` file only protects against other users on the same machine; it does not protect against a compromise of the machine or of Muse itself. If that bothers you, use a separate Apple ID just for this connector, keep the server to yourself, and revoke the password at account.apple.com the moment anything feels off — revoking cuts Muse's access immediately.
+
 ## What you get
 
 - **Mail** (IMAP/SMTP): search, read, reply, send, draft, move, trash, attachments.
