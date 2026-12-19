@@ -1,5 +1,15 @@
 # iCloud connector for Muse
 
+![Demo (fictional data): asking Muse about your iCloud calendar and mail](assets/demo.svg)
+
+*Demo illustration with fictional data — ask Muse about your iCloud Mail, Calendar and Contacts in plain language.*
+
+## Quick start
+
+1. **Install** — paste this to Muse: `Install the iCloud connector from https://github.com/kareem-g/muse-icloud-connector — follow the SKILL.md in that repo.`
+2. **Connect** — answer Muse's setup questions (where to run it, read-only or full access, which of Mail/Calendar/Contacts to enable), create an app-specific password at [account.apple.com](https://account.apple.com), and allow outbound SSH in Muse (**Permissions → Direct network protocols → ssh: Ask**).
+3. **First result** — ask *"What's on my calendar tomorrow?"* or *"Search my mail for the invoice"* — Muse answers from your iCloud account, and confirms with you before any send, delete or move.
+
 Give Muse access to your iCloud Mail, Calendar and Contacts. Muse reads your inbox, finds events, looks up contacts, and, only if you allow it, sends mail, creates events and manages mailboxes.
 
 It uses the `icloud-mcp` server — and this repo is fully self-contained: the server source is included right here in `server/src/`, with its dependencies vendored, so installing never downloads anything from another repository. One small Go binary, read-only by default, one explicit permission per effect. No browser automation, no private Apple API.
